@@ -58,7 +58,7 @@ const JOBS = ['vigia', 'medico', 'detetive', 'engenheiro'];
 
 // ---------------------------------------------------------------- mapa
 const MAP = {
-  w: 2400, h: 1520, r: 22,
+  w: 2400, h: 1520, r: 20,
   rooms: [
     { n: 'Domo Central', x: 950, y: 600, w: 500, h: 340, c: '#1f6f78', k: 'domo' },
     { n: 'Jardim de Corais', x: 120, y: 100, w: 460, h: 320, c: '#7a4660', k: 'coral' },
@@ -78,9 +78,9 @@ const MAP = {
   bell: [1200, 770],
   // onde cada sabotagem é consertada
   fix: {
-    dark: [{ g: 'crank', n: 'Religar a luz', x: 170, y: 690 }],
-    leak: [{ g: 'patch', n: 'Vedar os furos', x: 540, y: 1180 }, { g: 'patch', n: 'Vedar os furos', x: 1860, y: 1190 }],
-    jam: [{ g: 'tune', n: 'Limpar a interferência', x: 880, y: 140 }],
+    dark: [{ g: 'crank', n: 'Religar a luz', x: 170, y: 634 }],
+    leak: [{ g: 'patch', n: 'Vedar os furos', x: 560, y: 1134 }, { g: 'patch', n: 'Vedar os furos', x: 1842, y: 1144 }],
+    jam: [{ g: 'tune', n: 'Limpar a interferência', x: 846, y: 94 }],
   },
   // tubos: só levam a outros do mesmo grupo
   vents: [
@@ -89,23 +89,23 @@ const MAP = {
     { x: 1810, y: 390, g: 2, at: 'Laboratório' }, { x: 1910, y: 890, g: 2, at: 'Cozinha' }, { x: 1840, y: 1380, g: 2, at: 'Aquário' },
   ],
   stations: [
-    { g: 'trim', n: 'Arrancar algas invasoras', at: 'Jardim de Corais', x: 220, y: 170 },
-    { g: 'tune', n: 'Sintonizar o sonar', at: 'Sonar', x: 1140, y: 140 },
-    { g: 'mix', n: 'Misturar o reagente', at: 'Laboratório', x: 2170, y: 170 },
-    { g: 'hold', n: 'Estabilizar a pressão', at: 'Gerador', x: 430, y: 880 },
-    { g: 'sort', n: 'Separar algas do lixo', at: 'Cozinha de Algas', x: 2210, y: 690 },
-    { g: 'timing', n: 'Travar a comporta', at: 'Comporta', x: 220, y: 1350 },
-    { g: 'pairs', n: 'Organizar as caixas', at: 'Depósito', x: 1000, y: 1375 },
-    { g: 'feed', n: 'Alimentar os peixes', at: 'Aquário', x: 2180, y: 1360 },
-    { g: 'wires', n: 'Ligar os cabos', at: 'Depósito', x: 1310, y: 1215 },
-    { g: 'simon', n: 'Repetir o canto da baleia', at: 'Domo Central', x: 1010, y: 665 },
-    { g: 'wipe', n: 'Limpar o vidro', at: 'Aquário', x: 2210, y: 1190 },
+    { g: 'trim', n: 'Arrancar algas invasoras', at: 'Jardim de Corais', x: 220, y: 114 },
+    { g: 'tune', n: 'Sintonizar o sonar', at: 'Sonar', x: 1152, y: 94 },
+    { g: 'mix', n: 'Misturar o reagente', at: 'Laboratório', x: 2170, y: 114 },
+    { g: 'hold', n: 'Estabilizar a pressão', at: 'Gerador', x: 430, y: 850 },
+    { g: 'sort', n: 'Separar algas do lixo', at: 'Cozinha de Algas', x: 2262, y: 732 },
+    { g: 'timing', n: 'Travar a comporta', at: 'Comporta', x: 167, y: 1328 },
+    { g: 'pairs', n: 'Organizar as caixas', at: 'Depósito', x: 947, y: 1350 },
+    { g: 'feed', n: 'Alimentar os peixes', at: 'Aquário', x: 2233, y: 1342 },
+    { g: 'wires', n: 'Ligar os cabos', at: 'Depósito', x: 1290, y: 1164 },
+    { g: 'simon', n: 'Repetir o canto da baleia', at: 'Domo Central', x: 977, y: 632 },
+    { g: 'wipe', n: 'Limpar o vidro', at: 'Aquário', x: 2233, y: 1144 },
   ],
 };
 // obstáculos (x, y, largura, altura): móveis, sino e terminais. Não bloqueiam a visão, só a passagem.
 MAP.solids = [
   [1165, 748, 70, 44], [1403, 605, 34, 32], [961, 902, 34, 32], [325, 202, 72, 46], [1874, 100, 204, 30], [1929, 249, 142, 58], [414, 620, 88, 46],
-  [2126, 620, 154, 28], [1932, 740, 56, 80], [2022, 740, 56, 80], [2112, 740, 56, 80], [278, 1208, 204, 124], [940, 1150, 148, 46], [1150, 1386, 94, 46],
+  [2126, 620, 154, 28], [1942, 740, 56, 80], [2092, 740, 56, 80], [278, 1208, 204, 124], [940, 1150, 148, 46], [1150, 1386, 94, 46],
   [1332, 1160, 36, 36], [1917, 1226, 206, 108], [2224, 1274, 32, 32],
   ...[...MAP.stations, ...Object.values(MAP.fix).flat()].map(q => [q.x - 27, q.y - 14, 54, 28]),
 ];
@@ -129,10 +129,11 @@ function isFloor(x, y) {
   return false;
 }
 function inDoor(d, x, y, r) { return x + r > d.x && x - r < d.x + d.w && y + r > d.y && y - r < d.y + d.h; }
+// O corpo é um círculo: não engancha nas quinas como um quadrado.
 function canStand(x, y) {
-  const r = MAP.r;
-  for (const b of MAP.solids) if (x + r > b[0] && x - r < b[0] + b[2] && y + r > b[1] && y - r < b[1] + b[3]) return false;
-  return isFloor(x - r, y - r) && isFloor(x + r, y - r) && isFloor(x - r, y + r) && isFloor(x + r, y + r);
+  const r = MAP.r, k = r * 0.7;
+  for (const b of MAP.solids) { const ex = x - Math.max(b[0], Math.min(x, b[0] + b[2])), ey = y - Math.max(b[1], Math.min(y, b[1] + b[3])); if (ex * ex + ey * ey < r * r) return false; }
+  return isFloor(x - r, y) && isFloor(x + r, y) && isFloor(x, y - r) && isFloor(x, y + r) && isFloor(x - k, y - k) && isFloor(x + k, y - k) && isFloor(x - k, y + k) && isFloor(x + k, y + k);
 }
 // shut = portas fechadas agora. Quem já está em cima de uma porta pode sair dela.
 function swim(p, dx, dy, dist, ghost, shut) {
@@ -144,8 +145,14 @@ function swim(p, dx, dy, dist, ghost, shut) {
   }
   const solid = shut.filter(d => !inDoor(d, p.x, p.y, MAP.r));
   const ok = (x, y) => canStand(x, y) && !solid.some(d => inDoor(d, x, y, MAP.r));
-  if (ok(nx, p.y)) p.x = nx;
-  if (ok(p.x, ny)) p.y = ny;
+  const goX = ok(nx, p.y); if (goX) p.x = nx;
+  const goY = ok(p.x, ny); if (goY) p.y = ny;
+  // bateu de frente numa quina: escorrega para o lado livre em vez de travar
+  for (let k = 5; k <= 25; k += 5) for (const s of [k, -k]) {
+    const m = Math.sign(s) * Math.min(k, dist * 0.8);
+    if (!goX && Math.abs(dx) > 0.9 && ok(nx, p.y + s) && ok(p.x, p.y + m)) { p.y += m; return; }
+    if (!goY && Math.abs(dy) > 0.9 && ok(p.x + s, ny) && ok(p.x + m, p.y)) { p.x += m; return; }
+  }
 }
 
 function clearLine(a, b, shut) {
@@ -476,7 +483,7 @@ function say(r, p, text) {
 // ---------------------------------------------------------------- bots
 const BOT_NAMES = ['Bolota', 'Marujo', 'Tainha', 'Pipoca', 'Lambari', 'Espuma', 'Sardinha', 'Maresia', 'Conchita', 'Garoupa'];
 // calibragem dos bots: tempo em cada tarefa, paciência do predador (maior = caça menos) e faro do cardume (peso extra do palpite certo)
-const BOT = { work: 7, workVar: 8, patience: 62, intuition: 0.38 };
+const BOT = { work: 13, workVar: 10, patience: 45, intuition: 0.38 };
 const CELL = 40, GW = Math.ceil(MAP.w / CELL), GH = Math.ceil(MAP.h / CELL);
 const GRID = Array.from({ length: GW * GH }, (_, i) => canStand((i % GW) * CELL + 20, Math.floor(i / GW) * CELL + 20));
 function cellNear(x, y) {
@@ -673,7 +680,7 @@ function snapshot(r, t) {
       sab: r.sab ? { k: r.sab.k, left: r.sab.until ? left(r.sab.until) : 0, fix: r.sab.fix } : null,
       lk: r.locks.map(k => k.r), ink: r.inks.map(k => [k.x, k.y, Math.round((k.until - t) * 10) / 10]),
       bell: p.bell ? left(r.roundAt + CFG.bellCooldown) : -1,
-      dash: left(p.dashAt), job: left(p.jobAt), vent: p.vent, em: p.emote && p.emote.until > t ? p.emote.i : -1, sd: p.shield > t ? 1 : 0,
+      dash: p.dead ? 0 : left(p.dashAt), job: left(p.jobAt), vent: p.vent, em: p.emote && p.emote.until > t ? p.emote.i : -1, sd: p.shield > t ? 1 : 0,
     };
     if (p.pred) Object.assign(m, {
       bite: left(p.biteAt), sabcd: left(r.sabAt), lockcd: left(r.lockAt), inkcd: left(p.inkAt), disgcd: left(p.disgAt), look: p.disg ? p.disg.id : null,
@@ -785,7 +792,7 @@ function onMessage(ws, m) {
     case 'ability': if (playing) ability(r, p); break;
     case 'bite': if (playing) bite(r, p); break;
     case 'report': if (playing) report(r, p); break;
-    case 'dash': if (playing && p.vent === null && t >= p.dashAt) { p.dashTo = t + CFG.dashSeconds; p.dashAt = t + CFG.dashCooldown; } break;
+    case 'dash': if (playing && p.vent === null && (p.dead || t >= p.dashAt)) { p.dashTo = t + CFG.dashSeconds; if (!p.dead) p.dashAt = t + CFG.dashCooldown; } break; // fantasma não tem recarga
     case 'emote':
       if (playing && m.i >= 0 && m.i < EMOTES && !(p.emote && p.emote.until - 2 > t)) p.emote = { i: m.i | 0, until: t + 2.5 };
       break;
@@ -814,9 +821,9 @@ function onMessage(ws, m) {
 
 // ---------------------------------------------------------------- WebSocket mínimo (RFC 6455)
 class Socket {
-  constructor(s) {
+  constructor(s, proxied) {
     this.s = s; this.buf = Buffer.alloc(0); this.parts = []; this.partLen = 0; this.alive = true;
-    this.local = ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(s.remoteAddress);
+    this.local = !proxied && ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(s.remoteAddress);
     s.setNoDelay(true);
     s.on('data', d => { this.buf = Buffer.concat([this.buf, d]); this.read(); });
     s.on('close', () => this.lost());
@@ -899,7 +906,7 @@ server.on('upgrade', (req, s) => {
   if (!key) return s.destroy();
   const acc = crypto.createHash('sha1').update(key + '258EAFA5-E914-47DA-95CA-C5AB0DC85B11').digest('base64');
   s.write('HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: ' + acc + '\r\n\r\n');
-  sockets.add(new Socket(s));
+  sockets.add(new Socket(s, !!(req.headers['x-forwarded-for'] || req.headers['cf-connecting-ip'])));
 });
 server.on('error', e => {
   console.error(e.code === 'EADDRINUSE' ? 'A porta ' + PORT + ' já está em uso. Tente: node cardume.js 8080' : e);
@@ -950,7 +957,7 @@ function client() {
 
   let ws, me = null, room = null, role = null, snap = null, phase = 'home', retry = null;
   let pos = { x: 0, y: 0 }, ghosts = {}, mine = {}, myVote = null, meetEnd = 0, meetTotal = 80, deadSet = new Set(), votedSet = new Set(), gameOpen = false;
-  let pulse = null, dashUntil = 0, scene = null, shut = [], buf = {}, hist = [], lag = null, fixX = 0, fixY = 0, movedAt = 0;
+  let pulse = null, dashUntil = 0, dashHold = false, scene = null, shut = [], buf = {}, hist = [], lag = null, fixX = 0, fixY = 0, movedAt = 0;
   const store = {
     get() { try { return JSON.parse(sessionStorage.getItem('cardume')); } catch (e) { return null; } },
     set(v) { try { v ? sessionStorage.setItem('cardume', JSON.stringify(v)) : sessionStorage.removeItem('cardume'); } catch (e) { } },
@@ -1054,7 +1061,7 @@ function client() {
         if (m.phase === 'end') { $('again').hidden = room.host !== me; $('e4').hidden = room.host === me; }
         break;
       case 'start':
-        role = m; phase = 'play'; ghosts = {}; mine = {}; buf = {}; hist = []; W3.reset(); pulse = null; snap = null; closeAll(); show('game'); buildActs(); drawTasks();
+        role = m; phase = 'play'; if (!m.tasks.some(k => k.d)) saved = {}; ghosts = {}; mine = {}; buf = {}; hist = []; W3.reset(); pulse = null; snap = null; closeAll(); show('game'); buildActs(); drawTasks();
         if (!m.dead) {
           const others = m.mates.filter(i => i !== me).map(i => who(i).name), j = JOB[m.job];
           banner(m.pred ? 'Você é o predador' : j ? 'Você é ' + j.n : 'Você é do cardume',
@@ -1066,7 +1073,7 @@ function client() {
         break;
       case 's': onSnap(m); break;
       case 'tasks': role.tasks = m.tasks; drawTasks(); SFX.good(); toast('Tarefa concluída! O oxigênio subiu.', true); break;
-      case 'bitten': closeGame(); closeMap(); SFX.bite(); W3.shake(14); banner('Você foi mordido', 'Agora você é um fantasma: atravessa paredes, vê todo mundo e ainda pode terminar suas tarefas.', 'bad', 5200, { k: 'bitten', by: m.by }); break;
+      case 'bitten': closeGame(); closeMap(); SFX.bite(); W3.shake(14); banner('Você foi mordido', 'Agora você é um fantasma: atravessa paredes, vê todo mundo, tem impulso infinito (é só segurar) e ainda pode terminar suas tarefas.', 'bad', 5200, { k: 'bitten', by: m.by }); break;
       case 'fx': onFx(m); break;
       case 'tell': toast(m.m, m.good, 6500); m.good ? SFX.good() : SFX.alarm(); break;
       case 'pulse': pulse = { at: m.at, t: performance.now() / 1000 }; SFX.sonar(); break;
@@ -1178,13 +1185,15 @@ function client() {
     return null;
   }
   const nearVent = () => MAP.vents.findIndex(v => dist(v.x, v.y) < 88);
-  const ACTS = [['use', 'hand', 'E'], ['report', 'report', 'R'], ['dash', 'dash', 'Espaço'], ['job', '', 'G'], ['bite', 'bite', 'Q'], ['sabot', 'bolt', 'F'], ['ink', 'ink', 'C'], ['disguise', 'mask', 'V']];
+  const ACTS = [['use', 'hand', 'Espaço'], ['report', 'report', 'R'], ['dash', 'dash', 'E'], ['job', '', 'G'], ['bite', 'bite', 'Q'], ['sabot', 'bolt', 'F'], ['ink', 'ink', 'C'], ['disguise', 'mask', 'V']];
   const btn = {};
   function buildActs() {
     $('acts').replaceChildren(...ACTS.map(([id, ic, key]) => {
       const b = el('button', 'act ' + id + (['bite', 'sabot', 'ink', 'disguise'].includes(id) ? ' red' : '')), l = el('span', 'lbl');
       b.innerHTML = icon(id === 'job' ? (JOB[role.job] || JOB.vigia).i : ic); b.append(l, el('i', 'cd'), el('kbd', '', key));
-      b.onclick = () => { b.blur(); act(id); }; btn[id] = { b, l, n: b.querySelector('.cd'), s: '' }; return b;
+      b.onclick = e => { b.blur(); if (id === 'dash' && snap && snap.dead && e.detail) return; act(id); }; // fantasma: o impulso já saiu ao apertar
+      if (id === 'dash') { b.onpointerdown = () => { dashHold = true; if (snap && snap.dead) act('dash'); }; b.oncontextmenu = e => e.preventDefault(); }
+      btn[id] = { b, l, n: b.querySelector('.cd'), s: '' }; return b;
     }));
   }
   function setBtn(id, label, cd, max, off, hidden) {
@@ -1200,7 +1209,7 @@ function client() {
     const t = target(), inV = snap.vent !== null, alive = !snap.dead, pr = role.pred && alive, j = JOB[role.job], R = RULES;
     setBtn('use', t ? t.l : 'Usar', 0, 1, !t || t.off || inV);
     setBtn('report', 'Reportar', 0, 1, inV || !snap.sh.some(s => dist(s[1], s[2]) < 125), !alive);
-    setBtn('dash', 'Impulso', snap.dash, R.dashCooldown, inV);
+    setBtn('dash', snap.dead ? 'Impulso ∞' : 'Impulso', snap.dash, R.dashCooldown, inV);
     const jobMax = { vigia: R.pulseCooldown, medico: R.shieldCooldown, detetive: R.examineCooldown, engenheiro: R.ventCooldown }[role.job];
     const jobOk = role.job === 'engenheiro' ? nearVent() >= 0 : role.job === 'detetive' ? snap.sh.some(s => dist(s[1], s[2]) < 125) : true;
     setBtn('job', j ? j.b : '', snap.job, jobMax, inV || !jobOk || (jammed() && role.job !== 'engenheiro'), !alive || !j);
@@ -1226,7 +1235,7 @@ function client() {
       if (t.k === 'vent') return tx({ t: 'vent' });
       if (t.k === 'fix') return openGame(t.f.g, t.f.n, () => tx({ t: 'fix', i: t.i }));
       const s = MAP.stations[t.s];
-      return openGame(s.g, s.n, () => tx({ t: 'task', s: t.s }));
+      return openGame(s.g, s.n, () => tx({ t: 'task', s: t.s }), t.s);
     }
     if (a === 'dash') { dashUntil = performance.now() / 1000 + RULES.dashSeconds; SFX.dash(); spawn('bub', pos.x, pos.y, 14, { v: 70, r: 6, m: 0.9, s: 24 }); return tx({ t: 'dash' }); }
     if (a === 'job') return tx({ t: role.job === 'engenheiro' ? 'vent' : 'ability' });
@@ -1244,7 +1253,7 @@ function client() {
     const v = $('vent'); v.hidden = !snap || snap.vent === null; if (v.hidden) return;
     const g = MAP.vents[snap.vent].g;
     const list = MAP.vents.map((q, i) => [q, i]).filter(([q, i]) => q.g === g && i !== snap.vent).map(([q, i], n) => { const b = el('button', 'btn alt', q.at); b.append(el('kbd', '', n + 1)); b.dataset.k = n + 1; b.onclick = () => { b.blur(); tx({ t: 'vent', to: i }); }; return b; });
-    const o = el('button', 'btn', 'Sair aqui'); o.append(el('kbd', '', 'E')); o.dataset.k = 'E'; o.onclick = () => { o.blur(); tx({ t: 'vent', to: -1 }); };
+    const o = el('button', 'btn', 'Sair aqui'); o.append(el('kbd', '', 'Espaço')); o.dataset.k = 'sair'; o.onclick = () => { o.blur(); tx({ t: 'vent', to: -1 }); };
     v.replaceChildren(el('p', '', 'Tubo: ' + MAP.vents[snap.vent].at), ...list, o);
   }
 
@@ -1316,7 +1325,8 @@ function client() {
     const p = who(m.id), d = el('div', 'msg' + (m.ghost ? ' ghost' : '') + (m.id === me ? ' me' : '')), t = el('div'), b = el('b', '', p.name);
     b.style.color = COLOR[p.av];
     t.append(b, el('span', '', m.m)); d.append(pic(p, 32), t);
-    $('chat').append(d); $('chat').scrollTop = 1e9; if (m.id !== me) beep(720, 0.06, 'sine', 900, 0.05);
+    // só desce sozinho se a pessoa já estava no fim (ou se a mensagem é dela)
+    const c = $('chat'), end = c.scrollHeight - c.scrollTop - c.clientHeight < 60; c.append(d); if (end || m.id === me) c.scrollTop = 1e9; if (m.id !== me) beep(720, 0.06, 'sine', 900, 0.05);
   }
   $('chatform').onsubmit = e => { e.preventDefault(); const v = $('say').value.trim(); if (v) tx({ t: 'chat', m: v }); $('say').value = ''; };
   let lastSec = 0;
@@ -1356,20 +1366,22 @@ function client() {
   const rnd = n => Math.floor(Math.random() * n);
   function every(ms, f) { const i = setInterval(f, ms); cleanup.push(() => clearInterval(i)); }
   function later(ms, f) { const i = setTimeout(f, ms); cleanup.push(() => clearTimeout(i)); }
-  function openGame(g, title, done) {
+  let saved = {}; // progresso de cada tarefa: fechar o painel ou ter reunião não apaga
+  function openGame(g, title, done, key) {
     closeGame(); gameOpen = true; sendInput();
     $('gtitle').textContent = title; $('mini').hidden = false; $('gdone').hidden = true;
     let ended = false;
     GAMES[g]($('gbody'), () => {
       if (ended) return;
       ended = true; $('ghelp').textContent = 'Pronto!'; $('gdone').hidden = false;
-      later(650, () => { closeGame(); done(); });
-    }, s => { $('ghelp').textContent = s; });
+      done(); delete saved[key]; // avisa o servidor já: fechar durante o "Pronto!" não perde a tarefa
+      later(650, closeGame);
+    }, s => { $('ghelp').textContent = s; }, key === undefined ? {} : saved[key] = saved[key] || {});
   }
   $('gclose').onclick = () => closeGame();
 
   const GAMES = {
-    trim(b, win, help) {
+    trim(b, win, help, S) {
       help('Arranque as algas 🌿 e deixe as conchas 🐚 em paz.');
       const f = el('div', 'field'); b.append(f);
       let left = 0;
@@ -1377,17 +1389,17 @@ function client() {
         const x = el('button', 'thing sway', weed ? '🌿' : '🐚');
         x.style.left = 4 + rnd(82) + '%'; x.style.top = 4 + rnd(76) + '%'; x.style.animationDelay = -rnd(20) / 10 + 's';
         if (weed) { left++; x.style.zIndex = 2; }
-        x.onclick = () => { if (x.dataset.gone) return; if (weed) { x.dataset.gone = 1; x.className = 'thing yank'; later(300, () => x.remove()); beep(300 + rnd(200), 0.1); if (--left === 0) win(); } else { SFX.bad(); add(true); } };
+        x.onclick = () => { if (x.dataset.gone) return; if (weed) { x.dataset.gone = 1; x.className = 'thing yank'; later(300, () => x.remove()); beep(300 + rnd(200), 0.1); S.n = --left; if (left === 0) win(); } else { SFX.bad(); add(true); S.n = left; } };
         f.append(x);
       };
-      for (let i = 0; i < 8; i++) add(true);
+      for (let i = 0, n = S.n || 8; i < n; i++) add(true);
       for (let i = 0; i < 5; i++) add(false);
     },
-    tune(b, win, help) {
+    tune(b, win, help, S) {
       help('Ajuste os dois controles até a onda clara cobrir a escura.');
       const c = el('canvas'); c.width = 840; c.height = 320; c.className = 'wave';
-      const mk = n => { const l = el('label', 'slide', n), i = el('input'); i.type = 'range'; i.min = 0; i.max = 100; i.value = rnd(2) ? rnd(15) : 85 + rnd(15); l.append(i); return [l, i]; };
-      const [l1, a] = mk('Frequência'), [l2, h] = mk('Força'), ta = 30 + rnd(40), th = 35 + rnd(35);
+      const mk = (n, k) => { const l = el('label', 'slide', n), i = el('input'); i.type = 'range'; i.min = 0; i.max = 100; i.value = S[k] = S[k] === undefined ? (rnd(2) ? rnd(15) : 85 + rnd(15)) : S[k]; i.oninput = () => { S[k] = +i.value; }; l.append(i); return [l, i]; };
+      const [l1, a] = mk('Frequência', 'a'), [l2, h] = mk('Força', 'h'), ta = S.ta = S.ta || 30 + rnd(40), th = S.th = S.th || 35 + rnd(35);
       b.append(c, l1, l2);
       const g = c.getContext('2d'); g.scale(2, 2); let ok = 0, ph = 0;
       const wave = (f, p, col, w) => { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); for (let x = 0; x <= 420; x += 3) g.lineTo(x, 80 + Math.sin(x * (0.02 + f * 0.0008) + ph) * (10 + p * 0.6)); g.stroke(); };
@@ -1398,10 +1410,10 @@ function client() {
         if (ok > 16) win();
       });
     },
-    mix(b, win, help) {
-      const goal = 11 + rnd(12); let v = 0, n = 0;
+    mix(b, win, help, S) {
+      const goal = S.goal = S.goal || 11 + rnd(12); let v = S.v || 0, n = S.n || 0;
       const jar = el('div', 'jar'), liq = el('i'), mark = el('u'), o = el('div', 'big'), row = el('div', 'row'); jar.append(liq, mark, o); b.append(jar, row); mark.style.bottom = goal / 30 * 100 + '%';
-      const up = () => { o.textContent = v + ' / ' + goal + ' ml'; liq.style.height = Math.min(100, v / 30 * 100) + '%'; help('Chegue exatamente em ' + goal + ' ml usando no máximo 9 doses. Doses: ' + n); };
+      const up = () => { S.v = v; S.n = n; o.textContent = v + ' / ' + goal + ' ml'; liq.style.height = Math.min(100, v / 30 * 100) + '%'; help('Chegue exatamente em ' + goal + ' ml usando no máximo 9 doses. Doses: ' + n); };
       for (const d of [3, 5, -4]) {
         const x = el('button', 'btn', (d > 0 ? '+' : '') + d);
         x.onclick = () => { if (v === goal) return; v = Math.max(0, v + d); n++; beep(250 + v * 15, 0.12); if (v !== goal && n >= 9) { v = n = 0; SFX.bad(); } up(); if (v === goal) win(); };
@@ -1409,12 +1421,12 @@ function client() {
       }
       const z = el('button', 'btn alt', 'Zerar'); z.onclick = () => { if (v !== goal) { v = n = 0; up(); } }; row.append(z); up();
     },
-    hold(b, win, help) {
+    hold(b, win, help, S) {
       help('Segure o botão para subir a pressão e mantenha dentro da faixa verde.');
       const m = el('div', 'meter'), z = el('i', 'zone'), n = el('i', 'needle'), pr = el('div', 'prog'), pi = el('i'), k = el('button', 'btn wide', 'Segurar');
-      const lo = 40 + rnd(25); z.style.left = lo + '%'; z.style.width = '22%';
+      const lo = S.lo = S.lo || 40 + rnd(25); z.style.left = lo + '%'; z.style.width = '22%';
       m.append(z, n); pr.append(pi); b.append(m, pr, k);
-      let down = false, v = 5, s = 0, ok = 0;
+      let down = false, v = 5, s = 0, ok = S.ok || 0;
       k.onpointerdown = e => { e.preventDefault(); down = true; };
       const off = () => { down = false; };
       window.addEventListener('pointerup', off); window.addEventListener('pointercancel', off);
@@ -1422,15 +1434,15 @@ function client() {
       every(30, () => {
         s += down ? 0.16 : -0.14; s *= 0.94; v += s; if (v < 0) { v = 0; s = 0; } if (v > 98) { v = 98; s = 0; }
         const hit = v > lo && v < lo + 22; z.classList.toggle('hit', hit);
-        n.style.left = v + '%'; ok = Math.max(0, ok + (hit ? 1.3 : -0.5)); pi.style.width = Math.min(100, ok) + '%';
+        n.style.left = v + '%'; ok = S.ok = Math.max(0, ok + (hit ? 1.3 : -0.5)); pi.style.width = Math.min(100, ok) + '%';
         if (ok >= 100) win();
       });
     },
-    sort(b, win, help) {
+    sort(b, win, help, S) {
       const G = ['🌿', '🍃', '🌱', '☘️'], L = ['🥫', '🔩', '👟', '🔋'];
-      let good = 0, alga;
+      let good = S.n || 0, alga;
       const o = el('div', 'big'), row = el('div', 'row'); b.append(o, row);
-      const next = () => { help('Mande cada item para o lugar certo. ' + good + ' de 9'); alga = rnd(2) === 0; o.textContent = (alga ? G : L)[rnd(4)]; o.classList.remove('drop'); void o.offsetWidth; o.classList.add('drop'); };
+      const next = () => { S.n = good; help('Mande cada item para o lugar certo. ' + good + ' de 9'); alga = rnd(2) === 0; o.textContent = (alga ? G : L)[rnd(4)]; o.classList.remove('drop'); void o.offsetWidth; o.classList.add('drop'); };
       for (const [n, k] of [['🍲 Panela', true], ['🗑️ Lixeira', false]]) {
         const x = el('button', 'btn', n);
         x.onclick = () => { if (good >= 9) return; if (k === alga) { good++; beep(450, 0.08); } else { good = Math.max(0, good - 2); SFX.bad(); } if (good >= 9) { o.textContent = '🍲'; win(); } else next(); };
@@ -1438,37 +1450,39 @@ function client() {
       }
       next();
     },
-    timing(b, win, help) {
+    timing(b, win, help, S) {
       const m = el('div', 'meter'), z = el('i', 'zone'), n = el('i', 'needle'), k = el('button', 'btn wide', 'Travar');
       m.append(z, n); b.append(m, k);
-      let hit = 0, t = 0, v = 0, lo;
-      const place = () => { lo = 8 + rnd(68); z.style.left = lo + '%'; z.style.width = '17%'; help('Aperte quando a agulha passar pela faixa verde. ' + hit + ' de 3'); };
+      let hit = S.n || 0, t = 0, v = 0, lo;
+      const place = () => { S.n = hit; lo = 8 + rnd(68); z.style.left = lo + '%'; z.style.width = '17%'; help('Aperte quando a agulha passar pela faixa verde. ' + hit + ' de 3'); };
       k.onclick = () => { if (hit >= 3) return; if (v > lo - 1 && v < lo + 17) { hit++; beep(500, 0.1); } else { hit = Math.max(0, hit - 1); SFX.bad(); } place(); if (hit >= 3) win(); };
       every(25, () => { t += 0.045 + hit * 0.008; v = 49 + Math.sin(t) * 49; n.style.left = v + '%'; });
       place();
     },
-    pairs(b, win, help) {
+    pairs(b, win, help, S) {
       help('Ache os pares de caixas.');
-      const f = ['⚓', '🔧', '💡', '🧭'], d = [...f, ...f].map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]), g = el('div', 'cards');
-      let open = [], ok = 0; b.append(g);
+      const f = ['⚓', '🔧', '💡', '🧭'], d = S.d = S.d || [...f, ...f].map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]), got = S.got = S.got || [], g = el('div', 'cards');
+      let open = [], ok = got.length; b.append(g);
       d.forEach(v => {
-        const x = el('button', 'card', '');
+        const x = el('button', 'card' + (got.includes(v) ? ' up ok' : ''), got.includes(v) ? v : '');
         x.onclick = () => {
           if (open.length === 2 || x.textContent) return;
           x.textContent = v; x.classList.add('up'); open.push(x); beep(350, 0.06);
           if (open.length < 2) return;
-          if (open[0].textContent === v) { open.forEach(q => q.classList.add('ok')); open = []; beep(620, 0.12); if (++ok === 4) win(); }
+          if (open[0].textContent === v) { open.forEach(q => q.classList.add('ok')); open = []; got.push(v); beep(620, 0.12); if (++ok === 4) win(); }
           else later(650, () => { open.forEach(q => { q.textContent = ''; q.classList.remove('up'); }); open = []; });
         };
         g.append(x);
       });
     },
-    feed(b, win, help) {
-      const f = el('div', 'field'); b.append(f); let left = 6; help('Toque nos peixes famintos para alimentar.');
+    feed(b, win, help, S) {
+      const f = el('div', 'field'); b.append(f); const fed = S.fed = S.fed || []; help('Toque nos peixes famintos para alimentar.');
       const fish = Array.from({ length: 6 }, (_, i) => {
         const x = el('button', 'thing'), o = { x: rnd(80), y: rnd(75), vx: (0.5 + Math.random() * 0.6) * (rnd(2) ? 1 : -1), vy: 0.3 + Math.random() * 0.4, e: x };
         x.append(pic({ av: [2, 3, 8][i % 3], hat: 0 }, 50)); x.setAttribute('aria-label', 'Peixe');
-        x.onpointerdown = () => { if (o.fed) return; o.fed = true; x.replaceChildren('💖'); x.classList.add('heart'); beep(500, 0.12, 'sine', 800); if (--left === 0) win(); };
+        const heart = () => { o.fed = true; x.replaceChildren('💖'); x.classList.add('heart'); };
+        x.onpointerdown = () => { if (o.fed) return; heart(); fed.push(i); beep(500, 0.12, 'sine', 800); if (fed.length === 6) win(); };
+        if (fed.includes(i)) { heart(); x.style.left = o.x + '%'; x.style.top = o.y + '%'; }
         f.append(x); return o;
       });
       every(30, () => fish.forEach(o => {
@@ -1478,37 +1492,39 @@ function client() {
         o.e.style.left = o.x + '%'; o.e.style.top = o.y + '%'; o.e.style.transform = o.vx > 0 ? '' : 'scaleX(-1)';
       }));
     },
-    wires(b, win, help) {
+    wires(b, win, help, S) {
       help('Ligue cada cabo ao conector da mesma cor. Toque na esquerda e depois na direita.');
-      const C = ['#ff6b57', '#ffd58a', '#7fe0c8', '#4f9dff'], S = ['▲', '●', '■', '◆'], mix = () => [0, 1, 2, 3].map(i => [Math.random(), i]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
-      const f = el('div', 'wires'), L = mix(), R = mix(); let sel = -1, ok = 0; b.append(f);
+      const C = ['#ff6b57', '#ffd58a', '#7fe0c8', '#4f9dff'], GL = ['▲', '●', '■', '◆'], mix = () => [0, 1, 2, 3].map(i => [Math.random(), i]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+      const f = el('div', 'wires'), L = S.L = S.L || mix(), R = S.R = S.R || mix(), tied = S.tied = S.tied || []; let sel = -1, ok = tied.length; b.append(f);
       f.innerHTML = '<svg viewBox="0 0 100 100" preserveAspectRatio="none"></svg>';
-      const plug = (c, i, side) => { const x = el('button', 'plug ' + side, S[c]); x.style.background = C[c]; x.style.top = 6 + i * 24 + '%'; f.append(x); return x; };
+      const plug = (c, i, side) => { const x = el('button', 'plug ' + side, GL[c]); x.style.background = C[c]; x.style.top = 6 + i * 24 + '%'; f.append(x); return x; };
       const lb = L.map((c, i) => { const x = plug(c, i, 'l'); x.onclick = () => { if (x.dataset.ok) return; lb.forEach(q => q.classList.remove('on')); x.classList.add('on'); sel = i; beep(300, 0.06); }; return x; });
-      R.forEach((c, i) => { const x = plug(c, i, 'r'); x.onclick = () => {
+      const cable = (l, i) => { const y0 = 15 + l * 24, y1 = 15 + i * 24; f.firstChild.insertAdjacentHTML('beforeend', '<path d="M12 ' + y0 + ' C45 ' + y0 + ' 55 ' + y1 + ' 88 ' + y1 + '" stroke="' + C[R[i]] + '"/>'); };
+      R.forEach((c, i) => { const x = plug(c, i, 'r'); if (tied.includes(c)) { const l = L.indexOf(c); cable(l, i); x.dataset.ok = lb[l].dataset.ok = 1; } x.onclick = () => {
         if (sel < 0 || x.dataset.ok) return;
         if (L[sel] !== c) { SFX.bad(); lb[sel].classList.remove('on'); sel = -1; return; }
-        const y0 = 15 + sel * 24, y1 = 15 + i * 24; f.firstChild.insertAdjacentHTML('beforeend', '<path d="M12 ' + y0 + ' C45 ' + y0 + ' 55 ' + y1 + ' 88 ' + y1 + '" stroke="' + C[c] + '"/>');
+        cable(sel, i); tied.push(c);
         x.dataset.ok = lb[sel].dataset.ok = 1; lb[sel].classList.remove('on'); sel = -1; beep(500 + ok * 90, 0.12); if (++ok === 4) win();
       }; });
     },
-    simon(b, win, help) {
-      const N = [330, 415, 494, 659], g = el('div', 'simon'), seq = [rnd(4), rnd(4)]; let at = -1; b.append(g);
+    simon(b, win, help, S) {
+      const N = [330, 415, 494, 659], g = el('div', 'simon'), seq = S.seq = S.seq || [rnd(4), rnd(4)]; let at = -1, turn = 0; b.append(g);
       const pads = N.map((f, i) => { const x = el('button', 'pad p' + i); x.setAttribute('aria-label', 'Nota ' + (i + 1)); x.onclick = () => {
-        if (at < 0) return; lit(i, 180);
+        if (at < 0) return; turn++; lit(i, 180);
         if (seq[at] !== i) { at = -1; SFX.bad(); help('Quase! Ouça de novo.'); return later(900, play); }
         if (++at === seq.length) { at = -1; if (seq.length === 4) return win(); seq.push(rnd(4)); later(700, play); }
       }; g.append(x); return x; });
       const lit = (i, ms) => { pads[i].classList.add('lit'); beep(N[i], ms / 1000 + 0.12, 'sine', N[i] * 0.94, 0.12); later(ms, () => pads[i].classList.remove('lit')); };
-      const play = () => { help('Ouça a baleia...'); seq.forEach((i, k) => later(350 + k * 520, () => lit(i, 330))); later(350 + seq.length * 520, () => { at = 0; help('Agora repita: ' + seq.length + ' notas.'); }); };
+      const play = () => { help('Ouça a baleia...'); seq.forEach((i, k) => later(350 + k * 520, () => lit(i, 330))); later(350 + seq.length * 520, () => { at = 0; help('Agora repita: ' + seq.length + ' notas.'); const k = ++turn; later(6000, () => { if (k === turn) { at = -1; play(); } }); }); }; // sem resposta: toca de novo
       play();
     },
-    wipe(b, win, help) {
+    wipe(b, win, help, S) {
       help('Esfregue o vidro até sair toda a sujeira.');
       const f = el('div', 'field'), c = el('canvas', 'grime'); c.width = 440; c.height = 260; f.append(...[1, 4, 8].map((av, i) => { const p = pic({ av, hat: 0 }, 70); p.style.cssText += 'position:absolute;left:' + (10 + i * 32) + '%;top:' + (20 + i * 14) + '%'; return p; }), c); b.append(f);
-      const g = c.getContext('2d'), GX = 11, GY = 6, clean = new Set(); let old = null, won = false;
+      const g = c.getContext('2d'), GX = 11, GY = 6, clean = S.clean = S.clean || new Set(); let old = null, won = false;
       g.fillStyle = '#4b6a3f'; g.fillRect(0, 0, 440, 260); for (let i = 0; i < 260; i++) { g.fillStyle = ['rgba(120,150,80,.5)', 'rgba(50,75,45,.6)', 'rgba(90,110,60,.6)'][i % 3]; g.beginPath(); g.arc(Math.random() * 440, Math.random() * 260, 6 + Math.random() * 16, 0, TAU); g.fill(); }
       g.globalCompositeOperation = 'destination-out'; g.lineCap = 'round'; g.lineWidth = 56;
+      for (const q of clean) { g.beginPath(); g.arc((q % GX + 0.5) * 40, (Math.floor(q / GX) + 0.5) * 43.3, 32, 0, TAU); g.fill(); }
       const rub = e => {
         if (won) return; const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 440, y = (e.clientY - r.top) / r.height * 260;
         g.beginPath(); g.moveTo(old ? old[0] : x, old ? old[1] : y); g.lineTo(x + 0.1, y); g.stroke();
@@ -1540,7 +1556,7 @@ function client() {
   // ---- controles
   const keys = {}; let joy = null, last = '0,0';
   const KEY = { KeyW: 'u', ArrowUp: 'u', KeyS: 'd', ArrowDown: 'd', KeyA: 'l', ArrowLeft: 'l', KeyD: 'r', ArrowRight: 'r' };
-  const HOT = { KeyE: 'use', KeyQ: 'bite', KeyF: 'sabot', KeyC: 'ink', KeyV: 'disguise', KeyG: 'job', Space: 'dash', KeyR: 'report' };
+  const HOT = { Space: 'use', KeyQ: 'bite', KeyF: 'sabot', KeyC: 'ink', KeyV: 'disguise', KeyG: 'job', KeyE: 'dash', KeyR: 'report' };
   function dir() {
     if (gameOpen || phase !== 'play' || scene || (snap && snap.vent !== null)) return [0, 0];
     if (joy) { const d = Math.hypot(joy.dx, joy.dy); if (d < 10) return [0, 0]; const k = Math.min(1, d / 45) / d; return [joy.dx * k, joy.dy * k]; }
@@ -1557,13 +1573,15 @@ function client() {
     if (!gameOpen && (e.code === 'Space' || e.code === 'Tab')) e.preventDefault();
     if (e.repeat || gameOpen) return;
     const n = /^(Digit|Numpad)([1-6])$/.exec(e.code);
-    if (snap && snap.vent !== null) { const b = [...$('vent').querySelectorAll('button')].find(q => q.dataset.k === (n ? n[2] : e.code === 'KeyE' || e.code === 'KeyG' ? 'E' : '')); if (b) b.click(); return; }
+    if (snap && snap.vent !== null) { const b = [...$('vent').querySelectorAll('button')].find(q => q.dataset.k === (n ? n[2] : e.code === 'Space' || e.code === 'KeyG' ? 'sair' : '')); if (b) b.click(); return; }
     if (e.code === 'KeyM' || e.code === 'Tab') return toggleMap();
     if (n) return emote(n[2] - 1);
+    if (e.code === 'KeyE') dashHold = true;
     if (HOT[e.code]) act(HOT[e.code]);
   });
-  window.addEventListener('keyup', e => { if (KEY[e.code]) keys[KEY[e.code]] = false; });
-  window.addEventListener('blur', () => { for (const k in keys) keys[k] = false; joy = null; });
+  for (const n of ['pointerup', 'pointercancel']) window.addEventListener(n, () => { dashHold = false; });
+  window.addEventListener('keyup', e => { if (e.code === 'KeyE') dashHold = false; if (KEY[e.code]) keys[KEY[e.code]] = false; });
+  window.addEventListener('blur', () => { for (const k in keys) keys[k] = false; joy = null; dashHold = false; });
   const cv = $('pad');
   cv.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' && !joy) { joy = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, dy: 0 }; cv.setPointerCapture(e.pointerId); } });
   cv.addEventListener('pointermove', e => { if (joy && e.pointerId === joy.id) { joy.dx = e.clientX - joy.x; joy.dy = e.clientY - joy.y; } });
@@ -1616,7 +1634,10 @@ function client() {
     if (scene) { W3.stage(scene, cast, t - scene.t0, dt, t); return W3.adapt(raw, true); }
     if ($('game').hidden) { if (t > warmAt) { warmAt = t + 0.12; if (W3.warm()) lt = performance.now(); } W3.stage(HOME, cast, t, dt, t); return W3.adapt(raw, true); }
     if (!snap || !role || phase !== 'play') return;
-    const [ix, iy] = dir(), mv = !!(ix || iy), my = who(me), boost = t < dashUntil;
+    const [ix, iy] = dir(), mv = !!(ix || iy), my = who(me);
+    // fantasma segurando o impulso: renova antes de acabar, sem limite
+    if (dashHold && snap.dead && mv && dashUntil - t < 0.1 && $('banner').hidden) { dashUntil = t + RULES.dashSeconds; tx({ t: 'dash' }); spawn('bub', pos.x, pos.y, 5, { v: 60, r: 5, m: 0.7, s: 20 }); }
+    const boost = t < dashUntil;
     shut = snap.lk.length ? DOORS.filter(d => snap.lk.includes(d.r)) : [];
     if (mv) { movedAt = t; swim(pos, ix, iy, role.speed * dt * (boost ? RULES.dashBoost : 1), snap.dead, shut); }
     if (fixX || fixY) { const k = 1 - Math.exp(-dt * 9), x = fixX * k, y = fixY * k; pos.x += x; pos.y += y; fixX -= x; fixY -= y; for (const h of hist) { h[1] += x; h[2] += y; } }
@@ -1741,12 +1762,12 @@ form.join{display:grid;grid-template-columns:1fr auto;gap:10px}#codein{text-tran
 #mapsvg .hl{fill:#2d5364;stroke:none}#mapsvg .rm rect{fill:color-mix(in srgb,var(--c) 80%,#06202c);stroke:#7fa9b5;stroke-width:9}#mapsvg text{fill:var(--ink);stroke:none;font-size:54px;font-weight:700;text-anchor:middle}#mapsvg.pred .rm{cursor:pointer}#mapsvg.pred .rm:hover rect{stroke:var(--coral);stroke-width:16}#mapsvg.wait .rm{opacity:.7}#mapsvg .rm.lock rect{stroke:var(--coral);stroke-width:22;stroke-dasharray:40 24}
 #mapsvg #mapdots{pointer-events:none}#mapsvg .tk{fill:var(--amber);stroke:#0a1b27;stroke-width:8}#mapsvg .fx{fill:var(--coral);stroke:#fff;stroke-width:8;animation:blink .6s infinite alternate}#mapsvg .me{stroke:#fff;stroke-width:12}#mapsvg .vt{fill:#0a1b27;stroke:#ff8a7a;stroke-width:8}
 #sabs{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.sab{display:flex;gap:10px;align-items:center;text-align:left;background:linear-gradient(#a8303f,#6f1a2b);border:0;border-radius:15px;padding:10px 12px;box-shadow:0 4px 0 #3d0d18}.sab svg{width:34px;height:34px;flex:none}.sab b{display:block}.sab small{display:block;line-height:1.2;color:#ffd9d2}.sab:disabled{filter:grayscale(.8) brightness(.7)}.sab:not(:disabled):hover{filter:brightness(1.15)}
-.talk{width:min(980px,100%);height:min(680px,100%);background:linear-gradient(#113a4d,#0a2635);border:2px solid var(--line);border-radius:26px;padding:18px;display:grid;grid-template-rows:auto auto 1fr;gap:12px;box-shadow:0 24px 60px rgba(0,0,0,.5);animation:rise .35s cubic-bezier(.2,1.3,.4,1)}
-.talk .cols{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;min-height:0}#votes{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-content:start;overflow:auto;padding:3px}
+.talk{width:min(980px,100%);height:min(680px,100%);background:linear-gradient(#113a4d,#0a2635);border:2px solid var(--line);border-radius:26px;padding:18px;display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:12px;box-shadow:0 24px 60px rgba(0,0,0,.5);animation:rise .35s cubic-bezier(.2,1.3,.4,1)}
+.talk .cols{display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:minmax(0,1fr);gap:16px;min-height:0}#votes{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-content:start;overflow:auto;padding:3px}
 .vote{display:flex;align-items:center;gap:8px;background:linear-gradient(90deg,color-mix(in srgb,var(--c,#2f6074) 36%,#0a2331),#0a2331 70%);border:2px solid var(--line);border-radius:15px;padding:7px 10px;text-align:left;min-width:0;transition:transform .1s}.vote b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.vote small{color:var(--dim);white-space:nowrap}
 .vote:not(:disabled):hover{border-color:var(--amber);transform:translateY(-2px)}.vote.mine{border-color:var(--amber);box-shadow:0 0 0 2px var(--amber)}.vote.done small{color:var(--sea)}.vote.out{opacity:.42}.vote.skip{grid-column:1/-1;justify-content:center;font-weight:700;background:#0a2331;padding:12px}
 #mTime{font-size:34px;font-weight:900;color:var(--amber);font-variant-numeric:tabular-nums}#mTime.low{color:var(--coral);animation:pulse .6s infinite}#mBy{color:var(--dim)}.mb{height:7px;border-radius:5px;background:var(--deep);overflow:hidden}#mbar{display:block;height:100%;background:var(--amber);transition:width .3s linear}
-.chatbox{display:grid;grid-template-rows:1fr auto auto;gap:8px;min-height:0}#chat{overflow:auto;background:rgba(4,20,31,.6);border-radius:16px;padding:12px;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
+.chatbox{display:grid;grid-template-rows:minmax(0,1fr) auto auto;min-width:0;gap:8px;min-height:0}#chat{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#3f7f96 transparent;background:rgba(4,20,31,.6);border-radius:16px;padding:12px;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
 .msg{display:flex;gap:7px;align-items:end;margin-bottom:8px;animation:rise .2s}.msg>div{background:#174a5e;border-radius:14px 14px 14px 4px;padding:6px 12px;min-width:0}.msg b{display:block;font-size:13px;line-height:1.2}.msg.me{flex-direction:row-reverse}.msg.me>div{background:#28657c;border-radius:14px 14px 4px 14px}.msg.ghost{opacity:.6;font-style:italic}
 #quick{display:flex;gap:6px;flex-wrap:wrap}#quick button{border:2px solid var(--line);background:none;border-radius:12px;padding:4px 11px;font-size:14px}#quick button:hover{border-color:var(--amber)}
 #chatform{display:grid;grid-template-columns:1fr auto;gap:8px;min-width:0}
@@ -1756,7 +1777,7 @@ form.join{display:grid;grid-template-columns:1fr auto;gap:10px}#codein{text-tran
 @keyframes pulse{50%{filter:brightness(1.35)}}@keyframes ready{50%{transform:scale(1.09)}}@keyframes blink{to{opacity:.35}}@keyframes flick{50%{opacity:.6}}@keyframes static{to{background-position:0 23px}}
 @keyframes alarm{from,to{opacity:0}50%{opacity:1}}@keyframes sway{50%{transform:rotate(9deg)}}@keyframes yank{to{opacity:0;transform:translateY(-70px) rotate(25deg)}}@keyframes spurt{50%{transform:scale(1.18)}}
 @media(max-width:900px){#alert{top:auto;bottom:calc(50% + 74px);max-width:90vw;width:max-content;font-size:14px;padding:7px 14px}.acts{grid-template-columns:repeat(4,68px);right:10px;gap:9px 4px}.act svg{width:54px;height:54px;padding:12px}.cd{width:54px;margin-left:-27px;line-height:54px;font-size:21px}.act{font-size:12px}.lbl{max-width:68px}}
-@media(max-width:700px){.split{grid-template-columns:1fr}.box{padding:20px}.go{margin:0 -20px -20px;padding:12px 20px;gap:8px}.go p{flex-basis:100%;font-size:14px}.go .btn{flex:1;padding:12px 8px!important;font-size:16px!important}#lobby{padding-top:70px}#people{grid-template-columns:repeat(3,1fr)}.person.add{min-height:0}#e3{display:grid;grid-template-columns:1fr 1fr;width:100%}.stat{font-size:13px;padding:3px 6px 3px 3px;column-gap:4px}.stat b{overflow:hidden;text-overflow:ellipsis}.vote:not(.done):not(.out) small{display:none}.talk{padding:12px}.talk .cols{grid-template-columns:1fr;grid-template-rows:1.15fr 1fr}.vote{padding:4px 7px}.vote small{font-size:12px}#tasks small{display:none}#tasks{font-size:13px}.hud{width:min(220px,52vw)}.bar{grid-template-columns:1fr 38px;font-size:12px}.bar span:first-child{display:none}#sabs{grid-template-columns:1fr}.sab small{display:none}.side .bhelp{display:none}#code{font-size:46px}.av{width:52px;height:52px}#quick button{font-size:13px;padding:3px 9px}}
+@media(max-width:700px){.split{grid-template-columns:1fr}.box{padding:20px}.go{margin:0 -20px -20px;padding:12px 20px;gap:8px}.go p{flex-basis:100%;font-size:14px}.go .btn{flex:1;padding:12px 8px!important;font-size:16px!important}#lobby{padding-top:70px}#people{grid-template-columns:repeat(3,1fr)}.person.add{min-height:0}#e3{display:grid;grid-template-columns:1fr 1fr;width:100%}.stat{font-size:13px;padding:3px 6px 3px 3px;column-gap:4px}.stat b{overflow:hidden;text-overflow:ellipsis}.vote:not(.done):not(.out) small{display:none}.talk{padding:12px}.talk .cols{grid-template-columns:1fr;grid-template-rows:minmax(0,1.15fr) minmax(0,1fr)}.vote{padding:4px 7px}.vote small{font-size:12px}#tasks small{display:none}#tasks{font-size:13px}.hud{width:min(220px,52vw)}.bar{grid-template-columns:1fr 38px;font-size:12px}.bar span:first-child{display:none}#sabs{grid-template-columns:1fr}.sab small{display:none}.side .bhelp{display:none}#code{font-size:46px}.av{width:52px;height:52px}#quick button{font-size:13px;padding:3px 9px}}
 @media(max-height:520px){.talk{padding:10px 14px;gap:7px}.head h2{font-size:18px}#mBy{font-size:13px}#mTime{font-size:24px}#quick{display:none}.vote{padding:2px 8px}.vote.skip{padding:7px}.card-in{padding:12px;gap:8px}#ghelp{min-height:0}#tasks small{display:none}#tasks{font-size:12px;gap:2px}.overlay{padding-top:46vh}}
 @media(prefers-reduced-motion:reduce){*,*::after{animation-duration:.01s!important;animation-iteration-count:1!important}}
 </style></head><body>
@@ -1795,7 +1816,7 @@ form.join{display:grid;grid-template-columns:1fr auto;gap:10px}#codein{text-tran
 <div id="help" class="modal" hidden><div class="card-in"><div class="head"><h2>Como jogar</h2><button id="hclose" class="x">Fechar</button></div>
   <h3>Cardume</h3><ul><li>Termine todas as tarefas ou descubra os predadores nas reuniões.</li><li>Achou uma concha? Alguém foi mordido: <b>reporte</b>.</li><li>Cada tarefa devolve oxigênio. Se ele acabar, o predador vence.</li><li><b>Vigia</b> vê todos pelo sonar, <b>Médico</b> protege de uma mordida, <b>Detetive</b> examina conchas e <b>Engenheiro</b> usa os tubos.</li></ul>
   <h3>Predador</h3><ul><li><b>Morda</b> quem estiver sozinho e fuja pelos <b>tubos</b>.</li><li><b>Sabote</b>: apagão, vazamento, interferência ou portas trancadas.</li><li>Solte <b>tinta</b> para ninguém enxergar em volta, ou use o <b>disfarce</b> para parecer outro jogador.</li></ul>
-  <h3>Teclas</h3><ul><li><b>WASD</b> ou setas nadam, <b>Espaço</b> dá um impulso, <b>E</b> usa, <b>R</b> reporta, <b>G</b> usa a função.</li><li><b>Q</b> morde, <b>F</b> sabota, <b>C</b> tinta, <b>V</b> disfarce.</li><li><b>M</b> abre o mapa e <b>1 a 6</b> mostram reações. No celular, arraste o dedo para nadar.</li></ul></div></div>
+  <h3>Teclas</h3><ul><li><b>WASD</b> ou setas nadam, <b>E</b> dá um impulso, <b>Espaço</b> usa, <b>R</b> reporta, <b>G</b> usa a função.</li><li><b>Q</b> morde, <b>F</b> sabota, <b>C</b> tinta, <b>V</b> disfarce.</li><li><b>M</b> abre o mapa e <b>1 a 6</b> mostram reações. No celular, arraste o dedo para nadar.</li></ul></div></div>
 <script src="/three.min.js?v=${VISUAL['/three.min.js'].v}"></script>
 <script src="/mundo3d.js?v=${VISUAL['/mundo3d.js'].v}"></script>
 <script>

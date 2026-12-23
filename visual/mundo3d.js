@@ -301,11 +301,11 @@ function Mundo3D(o) {
     r = R.gerador; mx = r.x + r.w / 2; my = r.y + r.h / 2; { const g = new T.CircleGeometry(2.05, 48); g.rotateX(-Math.PI / 2); w.add(g, '#2a1d0e', [X(mx), 0.01, X(my)]); } w.add(tor(2.05, 0.09), '#ffc44a', [X(mx), 0.02, X(my)], [Math.PI / 2, 0, 0]);
     for (const [x0, x1] of [[14, 172], [306, 410]]) for (const y of [0.55, 0.85]) w.add(cyl(0.08, 0.08, X(x1 - x0), 12), y > 0.6 ? '#e09a45' : '#9fb0b8', [X(r.x + (x0 + x1) / 2), y, X(r.y) + 0.08], [0, 0, Math.PI / 2]); w.add(cyl(0.44, 0.44, 1.7, 28), '#c98a3c', [X(r.x + 358), 0.5, X(r.y + 24)], [0, 0, Math.PI / 2]); for (const q of [-0.6, 0, 0.6]) w.add(cyl(0.48, 0.48, 0.12, 28), '#ffce6e', [X(r.x + 358) + q, 0.5, X(r.y + 24)], [0, 0, Math.PI / 2]);
     r = R.cozinha; w.add(box(3, 0.6, 0.55), '#dce8e4', [X(2203), 0.3, X(r.y + 14)]).add(box(3.1, 0.08, 0.62), '#8a5f40', [X(2203), 0.63, X(r.y + 14)]); for (const [x, c] of [[2145, '#e0674f'], [2190, '#4f8fc0'], [2240, '#e8b04e']]) w.add(cyl(0.26, 0.24, 0.32), c, [X(x), 0.83, X(r.y + 13)]).add(tor(0.26, 0.03), tone(c, 0.4), [X(x), 0.99, X(r.y + 13)], [Math.PI / 2, 0, 0]);
-    for (const x of [1960, 2050, 2140]) { w.add(box(1.12, 0.34, 1.6), '#8a5f40', [X(x), 0.17, X(780)]).add(box(0.94, 0.3, 1.42), '#3d2a1b', [X(x), 0.21, X(780)]); for (let k = 0; k < 3; k++) plant(x + (k % 2 ? 9 : -9), 755 + k * 25, 6, 0.95, '#4cc46a'); }
+    for (const x of [1970, 2120]) { w.add(box(1.12, 0.34, 1.6), '#8a5f40', [X(x), 0.17, X(780)]).add(box(0.94, 0.3, 1.42), '#3d2a1b', [X(x), 0.21, X(780)]); for (let k = 0; k < 3; k++) plant(x + (k % 2 ? 9 : -9), 755 + k * 25, 6, 0.95, '#4cc46a'); }
     r = R.comporta; w.add(box(4, 0.3, 0.2), '#e6b84c', [X(380), 0.15, X(1212)]).add(box(4, 0.3, 0.2), '#e6b84c', [X(380), 0.15, X(1328)]).add(box(0.2, 0.3, 2.4), '#e6b84c', [X(282), 0.15, X(1270)]).add(box(0.2, 0.3, 2.4), '#e6b84c', [X(478), 0.15, X(1270)]); for (let i = 0; i < 10; i++) for (const y of [1212, 1328]) w.add(box(0.18, 0.31, 0.21), '#22303a', [X(292 + i * 19.5), 0.151, X(y)]);
     w.add(tor(0.62, 0.12), '#c5d6da', [X(r.x + 345), 0.72, X(r.y) + 0.05]).add(cyl(0.6, 0.6, 0.12, 32), '#c0503f', [X(r.x + 345), 0.72, X(r.y) + 0.02], [Math.PI / 2, 0, 0]); for (let i = 0; i < 4; i++) w.add(box(1, 0.08, 0.08), '#ffe2cf', [X(r.x + 345), 0.72, X(r.y) + 0.13], [0, 0, i * Math.PI / 4]); port(r.x + 60, r.y, 0.26); port(r.x + 112, r.y, 0.26);
     r = R.deposito; crate(964, 1174, 44, '#c08a52'); crate(1012, 1172, 40, '#5f9aa6'); crate(1062, 1175, 46, '#c08a52', 0, 0.12); crate(985, 1172, 34, '#a8624e', 0.88, 0.3); crate(1172, 1408, 42, '#c08a52', 0, 0.1); crate(1222, 1410, 40, '#a8624e'); crate(1350, 1178, 34, '#5f9aa6', 0, 0.2);
-    r = R.aquario; w.add(box(4.1, 0.5, 2.1), '#7fb4c2', [X(2020), 0.25, X(1280)]); for (const x of [120, 200]) port(r.x + x, r.y, 0.3); port(r.x + 430, r.y, 0.3); pot(2240, 1290);
+    r = R.aquario; w.add(box(4.1, 0.5, 2.1), '#7fb4c2', [X(2020), 0.25, X(1280)]); for (const x of [120, 200]) port(r.x + x, r.y, 0.3); port(r.x + 405, r.y, 0.3); pot(2240, 1290);
   }
 
   // coisas que se mexem na estação
@@ -394,7 +394,7 @@ function Mundo3D(o) {
   const actors = new Map(); // chave -> boneco em jogo
   function actor(key, p) {
     let a = actors.get(key); if (a && (a.c.av !== p.av || a.c.hat !== p.hat)) { scene.remove(a.g); actors.delete(key); a = null; }
-    if (!a) { a = { c: new Boneco(p.av, p.hat), g: new T.Group(), em: 0 }; a.name = new T.Sprite(); a.name.scale.set(2.35, 0.47, 1); a.name.position.y = 1.52; a.name.renderOrder = 8; a.emo = new T.Sprite(emoM[0]); a.emo.renderOrder = 9; a.emo.visible = false; a.g.add(a.c.root, a.name, a.emo); a.c.root.position.y = 0.66; a.c.root.scale.setScalar(1.08); a.c.root.rotation.x = -0.5; // inclina para a câmera ver o rosto
+    if (!a) { a = { c: new Boneco(p.av, p.hat), g: new T.Group(), em: 0 }; a.name = new T.Sprite(); a.name.scale.set(2.35, 0.47, 1); a.name.position.y = 1.52; a.name.renderOrder = 8; a.emo = new T.Sprite(emoM[0]); a.emo.renderOrder = 9; a.emo.visible = false; a.g.add(a.c.root, a.name, a.emo); a.c.root.position.y = 0.66; a.c.root.scale.setScalar(0.94); a.c.root.rotation.x = -0.5; // inclina para a câmera ver o rosto
        scene.add(a.g); actors.set(key, a); }
     return a;
   }
